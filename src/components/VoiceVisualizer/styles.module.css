@@ -1,0 +1,68 @@
+.container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 200px;
+  position: relative;
+}
+
+.orb {
+  width: 120px;
+  height: 120px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 30% 30%, #fff, var(--accent-amber));
+  box-shadow: 0 0 30px var(--accent-amber-glow), inset 0 0 20px rgba(0,0,0,0.2);
+  transition: all 0.5s ease;
+  position: relative;
+  z-index: 2;
+}
+
+/* Base idle animation */
+.orb::after {
+  content: '';
+  position: absolute;
+  top: -20px;
+  left: -20px;
+  right: -20px;
+  bottom: -20px;
+  border-radius: 50%;
+  border: 1px solid var(--accent-amber-glow);
+  animation: ripple 3s linear infinite;
+  z-index: 1;
+}
+
+@keyframes ripple {
+  0% { transform: scale(0.8); opacity: 1; }
+  100% { transform: scale(1.5); opacity: 0; }
+}
+
+/* States */
+.idle .orb {
+  transform: scale(1);
+  box-shadow: 0 0 20px var(--accent-amber-glow);
+}
+
+.listening .orb {
+  /* 退位给 JS Web Audio API 动态渲染 transform 和 box-shadow */
+  /* animation: breathe 2s ease-in-out infinite alternate; */
+  transition: transform 0.1s linear, box-shadow 0.1s linear;
+}
+
+.speaking .orb {
+  background: radial-gradient(circle at 30% 30%, #fff, #f0b040);
+  box-shadow: 0 0 50px rgba(240, 176, 64, 0.8), inset 0 0 20px rgba(0,0,0,0.2);
+  animation: vibrate 0.5s linear infinite;
+}
+
+@keyframes breathe {
+  0% { transform: scale(0.95); box-shadow: 0 0 20px var(--accent-amber-glow); }
+  100% { transform: scale(1.1); box-shadow: 0 0 40px var(--accent-amber-glow); }
+}
+
+@keyframes vibrate {
+  0% { transform: scale(1) translate(0, 0); }
+  25% { transform: scale(1.02) translate(1px, -1px); }
+  50% { transform: scale(1) translate(-1px, 1px); }
+  75% { transform: scale(1.05) translate(-1px, -1px); }
+  100% { transform: scale(1) translate(0, 0); }
+}

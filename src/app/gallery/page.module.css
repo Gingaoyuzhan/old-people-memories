@@ -1,0 +1,388 @@
+.container {
+  width: 100vw;
+  height: 100vh;
+  position: relative;
+  background-color: #050508;
+  overflow: hidden;
+}
+
+.overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  padding: 2rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  z-index: 10;
+  pointer-events: none;
+}
+
+.topStack {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  align-items: flex-start;
+}
+
+.bottomStack {
+  display: flex;
+  flex-direction: column;
+  gap: 0.9rem;
+}
+
+.headerLayout {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  width: 100%;
+}
+
+.headerActions {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.backButton, .resetButton, .manageButton {
+  pointer-events: auto;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.8rem 1.5rem;
+  border-radius: var(--radius-full);
+  background: rgba(255, 255, 255, 0.05);
+  color: var(--text-primary);
+  font-size: 1rem;
+  text-decoration: none;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  transition: all var(--transition-normal);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  cursor: pointer;
+}
+
+.backButton:hover, .resetButton:hover, .manageButton:hover {
+  background: rgba(255, 255, 255, 0.15);
+}
+
+.resetButton {
+  background: rgba(220, 165, 76, 0.15);
+  border-color: var(--accent-amber);
+  color: var(--accent-amber);
+}
+
+.manageButton {
+  color: var(--accent-amber);
+  border-color: rgba(220, 165, 76, 0.18);
+  background: rgba(220, 165, 76, 0.12);
+}
+
+.tourPanel {
+  pointer-events: auto;
+  width: min(100%, 24rem);
+  align-self: flex-start;
+  background:
+    linear-gradient(135deg, rgba(29, 22, 15, 0.92), rgba(9, 11, 16, 0.86)),
+    rgba(8, 8, 10, 0.8);
+  border: 1px solid rgba(220, 165, 76, 0.2);
+  padding: 1rem;
+  border-radius: 1.5rem;
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.38);
+}
+
+.tourHeader {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.6rem;
+}
+
+.tourEyebrow {
+  margin: 0 0 0.3rem;
+  color: rgba(255, 255, 255, 0.58);
+  font-size: 0.76rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.tourTitle {
+  margin: 0;
+  color: var(--text-primary);
+  font-size: 1.35rem;
+}
+
+.tourProgress {
+  display: flex;
+  flex-direction: row;
+  align-items: baseline;
+  gap: 0.55rem;
+  color: var(--accent-amber);
+}
+
+.tourProgress span {
+  font-size: 1.1rem;
+  font-weight: 600;
+}
+
+.tourProgress small {
+  color: rgba(255, 255, 255, 0.54);
+  font-size: 0.76rem;
+}
+
+.tourDescription {
+  margin: 0.55rem 0 0;
+  color: rgba(255, 255, 255, 0.72);
+  line-height: 1.6;
+  font-size: 0.9rem;
+}
+
+.tourControls {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.7rem;
+  margin-top: 1rem;
+}
+
+.tourButton,
+.tourButtonPrimary {
+  pointer-events: auto;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  width: 100%;
+  padding: 0.78rem 1rem;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  background: rgba(255, 255, 255, 0.05);
+  color: var(--text-primary);
+  cursor: pointer;
+  transition: transform var(--transition-fast), background var(--transition-fast), border-color var(--transition-fast);
+}
+
+.tourButtonPrimary {
+  background: linear-gradient(135deg, rgba(220, 165, 76, 0.22), rgba(220, 165, 76, 0.12));
+  border-color: rgba(220, 165, 76, 0.3);
+  color: var(--accent-amber);
+}
+
+.tourButton:hover,
+.tourButtonPrimary:hover {
+  transform: translateY(-1px);
+}
+
+.tourButton:hover {
+  background: rgba(255, 255, 255, 0.1);
+}
+
+.tourButtonPrimary:hover {
+  background: linear-gradient(135deg, rgba(220, 165, 76, 0.32), rgba(220, 165, 76, 0.18));
+}
+
+.tourButton:disabled,
+.tourButtonPrimary:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+  transform: none;
+}
+
+.tourStatusRow {
+  margin-top: 0.95rem;
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.tourStatus {
+  min-height: 1.4rem;
+  color: rgba(255, 255, 255, 0.68);
+  font-size: 0.9rem;
+}
+
+.guide {
+  align-self: center;
+  color: rgba(255, 255, 255, 0.5);
+  font-size: 0.9rem;
+  pointer-events: none;
+  animation: pulseOpacity 4s infinite alternate;
+  margin-bottom: 2rem;
+}
+
+.featuredPanel {
+  pointer-events: auto;
+  align-self: flex-start;
+  max-width: 520px;
+  background: rgba(10, 10, 12, 0.7);
+  border: 1px solid rgba(220, 165, 76, 0.18);
+  padding: 1rem 1rem 0.9rem;
+  border-radius: var(--radius-md);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+}
+
+.featuredHeader {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  color: var(--accent-amber);
+  margin-bottom: 0.8rem;
+  font-size: 0.92rem;
+}
+
+.featuredList {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+}
+
+.featuredChip {
+  pointer-events: auto;
+  padding: 0.55rem 0.85rem;
+  border-radius: var(--radius-full);
+  background: rgba(220, 165, 76, 0.12);
+  border: 1px solid rgba(220, 165, 76, 0.24);
+  color: var(--text-primary);
+  transition: all var(--transition-normal);
+}
+
+.featuredChip:hover {
+  background: rgba(220, 165, 76, 0.2);
+  transform: translateY(-1px);
+}
+
+@keyframes pulseOpacity {
+  0% { opacity: 0.3; }
+  100% { opacity: 0.8; }
+}
+
+.storyBox {
+  pointer-events: auto;
+  align-self: flex-start;
+  max-width: 400px;
+  background: rgba(10, 10, 12, 0.8);
+  border: 1px solid rgba(220, 165, 76, 0.3);
+  padding: 2rem;
+  border-radius: var(--radius-md);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  animation: slideInFromLeft 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+  margin-bottom: 2rem;
+  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.5);
+}
+
+.storyTourMeta {
+  display: flex;
+  align-items: baseline;
+  gap: 0.65rem;
+  margin-bottom: 0.9rem;
+  color: rgba(255, 255, 255, 0.68);
+  font-size: 0.86rem;
+}
+
+.storyTourMeta strong {
+  color: var(--text-primary);
+  font-size: 0.92rem;
+}
+
+.storyTitle {
+  font-size: 1.8rem;
+  color: var(--accent-amber);
+  margin-bottom: 0.5rem;
+}
+
+.storyBadge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.38rem 0.72rem;
+  border-radius: var(--radius-full);
+  background: rgba(220, 165, 76, 0.15);
+  border: 1px solid rgba(220, 165, 76, 0.28);
+  color: var(--accent-amber);
+  font-size: 0.82rem;
+  margin-bottom: 0.9rem;
+}
+
+.storyDate {
+  font-size: 0.9rem;
+  color: var(--text-secondary);
+  margin-bottom: 1.5rem;
+  font-style: italic;
+}
+
+.storyText {
+  color: var(--text-primary);
+  line-height: 1.8;
+  font-size: 1.05rem;
+}
+
+.storyTags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.55rem;
+  margin-top: 1.2rem;
+}
+
+.storyTag {
+  padding: 0.35rem 0.7rem;
+  border-radius: var(--radius-full);
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  color: var(--text-secondary);
+  font-size: 0.82rem;
+}
+
+@keyframes slideInFromLeft {
+  0% { opacity: 0; transform: translateX(-40px); }
+  100% { opacity: 1; transform: translateX(0); }
+}
+
+@media (max-width: 720px) {
+  .overlay {
+    padding: 1.25rem;
+  }
+
+  .headerLayout {
+    align-items: stretch;
+    flex-direction: column;
+    gap: 0.8rem;
+  }
+
+  .headerActions {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .tourPanel {
+    width: 100%;
+    padding: 1rem;
+    border-radius: 1.2rem;
+  }
+
+  .tourHeader {
+    flex-direction: column;
+  }
+
+  .tourProgress {
+    align-items: flex-start;
+  }
+
+  .tourControls {
+    grid-template-columns: 1fr;
+  }
+
+  .tourButton,
+  .tourButtonPrimary {
+    width: 100%;
+  }
+
+  .featuredPanel,
+  .storyBox {
+    max-width: 100%;
+  }
+}

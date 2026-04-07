@@ -1,0 +1,62 @@
+[
+  {
+    "id": "seed-memory-1",
+    "title": "下乡插队的岁月",
+    "date": "1968 寒冬",
+    "year": 1968,
+    "imageUrl": "/photos/photo_1.png",
+    "story": "在那个寒冬，虽然双手长满了冻疮，但我们年轻的心里却充满了对热火朝天新生活的向往。这是一起在田埂上休息时的合影。",
+    "featured": true,
+    "featuredOrder": 1,
+    "tags": ["知青", "插队", "青春"],
+    "source": "seed"
+  },
+  {
+    "id": "seed-memory-2",
+    "title": "第一辆自行车",
+    "date": "1975 春",
+    "year": 1975,
+    "imageUrl": "/photos/photo_2.png",
+    "story": "攒了好几年的票和钱，终于买下了这辆光亮的二八大杠。那一天，我觉得自己插上了自由的翅膀。",
+    "featured": false,
+    "featuredOrder": null,
+    "tags": ["生活", "奋斗", "出行"],
+    "source": "seed"
+  },
+  {
+    "id": "seed-memory-3",
+    "title": "全家福 - 老胡同",
+    "date": "1982 秋",
+    "year": 1982,
+    "imageUrl": "/photos/photo_3.png",
+    "story": "这是在搬进楼房前，在老家院子前拍的最后一张合影。现在看来，每一块青砖都刻着岁月。",
+    "featured": true,
+    "featuredOrder": 2,
+    "tags": ["家庭", "老宅", "变迁"],
+    "source": "seed"
+  },
+  {
+    "id": "seed-memory-4",
+    "title": "孙子出生",
+    "date": "2010 夏",
+    "year": 2010,
+    "imageUrl": "/photos/photo_4.png",
+    "story": "小心翼翼地接着这个软糯的小生命，那一刻，感受到了血脉延续的神奇与生命的重量。",
+    "featured": false,
+    "featuredOrder": null,
+    "tags": ["家庭", "新生命", "亲情"],
+    "source": "seed"
+  },
+  {
+    "id": "seed-memory-5",
+    "title": "金婚纪念",
+    "date": "2020 冬",
+    "year": 2020,
+    "imageUrl": "/photos/photo_5.png",
+    "story": "五十年如白驹过隙，相伴半个世纪，平平淡淡才是最真实的浪漫。",
+    "featured": true,
+    "featuredOrder": 3,
+    "tags": ["婚姻", "陪伴", "纪念"],
+    "source": "seed"
+  }
+]
