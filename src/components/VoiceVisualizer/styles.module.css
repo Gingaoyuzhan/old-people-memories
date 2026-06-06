@@ -1,68 +1,183 @@
+/* ================================================================
+   语音可视化 v2.0 — 中心光球 + 频率环 + 脉冲波纹
+   ================================================================ */
+
 .container {
   display: flex;
   justify-content: center;
   align-items: center;
-  height: 200px;
+  height: 220px;
   position: relative;
 }
 
+/* —— 中心光球 —— */
 .orb {
-  width: 120px;
-  height: 120px;
+  width: 110px;
+  height: 110px;
   border-radius: 50%;
-  background: radial-gradient(circle at 30% 30%, #fff, var(--accent-amber));
-  box-shadow: 0 0 30px var(--accent-amber-glow), inset 0 0 20px rgba(0,0,0,0.2);
-  transition: all 0.5s ease;
+  background: radial-gradient(circle at 35% 35%, rgba(255, 255, 255, 0.9), var(--accent-amber) 60%, var(--accent-warm) 100%);
+  box-shadow:
+    0 0 30px var(--accent-amber-glow),
+    0 0 60px rgba(220, 165, 76, 0.15),
+    inset 0 0 20px rgba(0, 0, 0, 0.15);
+  transition: all 0.15s linear;
   position: relative;
+  z-index: 3;
+}
+
+.orbInner {
+  position: absolute;
+  top: 15%;
+  left: 15%;
+  width: 30%;
+  height: 30%;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(255, 255, 255, 0.8), transparent);
+  filter: blur(2px);
+}
+
+/* —— 脉冲波纹环 —— */
+.pulseRing1,
+.pulseRing2,
+.pulseRing3 {
+  position: absolute;
+  border-radius: 50%;
+  border: 1px solid rgba(220, 165, 76, 0.2);
+  pointer-events: none;
+  z-index: 1;
+  opacity: 0;
+}
+
+.pulseRing1 {
+  width: 140px;
+  height: 140px;
+}
+
+.pulseRing2 {
+  width: 180px;
+  height: 180px;
+}
+
+.pulseRing3 {
+  width: 220px;
+  height: 220px;
+}
+
+/* —— 频率柱形环 —— */
+.barsRing {
+  position: absolute;
+  width: 160px;
+  height: 160px;
   z-index: 2;
 }
 
-/* Base idle animation */
-.orb::after {
-  content: '';
+.bar {
   position: absolute;
-  top: -20px;
-  left: -20px;
-  right: -20px;
-  bottom: -20px;
-  border-radius: 50%;
-  border: 1px solid var(--accent-amber-glow);
-  animation: ripple 3s linear infinite;
-  z-index: 1;
+  width: 4px;
+  height: 14px;
+  border-radius: 3px;
+  background: var(--accent-amber);
+  opacity: 0.3;
+  top: 50%;
+  left: 50%;
+  transform-origin: 0 0;
+  transform:
+    rotate(var(--bar-angle))
+    translateX(72px)
+    translateY(-50%);
+  transition: height 0.08s linear, opacity 0.08s linear;
 }
 
-@keyframes ripple {
-  0% { transform: scale(0.8); opacity: 1; }
-  100% { transform: scale(1.5); opacity: 0; }
-}
+/* ================================================================
+   状态动画
+   ================================================================ */
 
-/* States */
+/* 待机态 */
 .idle .orb {
-  transform: scale(1);
-  box-shadow: 0 0 20px var(--accent-amber-glow);
+  animation: idleBreathe 4s ease-in-out infinite;
 }
 
+.idle .pulseRing1 {
+  animation: ringPulse 3.5s ease-out infinite;
+}
+
+@keyframes idleBreathe {
+  0%, 100% {
+    transform: scale(1);
+    box-shadow: 0 0 24px var(--accent-amber-glow), inset 0 0 20px rgba(0,0,0,0.15);
+  }
+  50% {
+    transform: scale(1.04);
+    box-shadow: 0 0 36px var(--accent-amber-glow), 0 0 60px rgba(220, 165, 76, 0.1), inset 0 0 20px rgba(0,0,0,0.15);
+  }
+}
+
+/* 录音态 */
 .listening .orb {
-  /* 退位给 JS Web Audio API 动态渲染 transform 和 box-shadow */
-  /* animation: breathe 2s ease-in-out infinite alternate; */
-  transition: transform 0.1s linear, box-shadow 0.1s linear;
+  transition: transform 0.08s linear, box-shadow 0.08s linear;
 }
 
+.listening .pulseRing1 {
+  animation: ringPulse 1.8s ease-out infinite;
+}
+
+.listening .pulseRing2 {
+  animation: ringPulse 1.8s 0.6s ease-out infinite;
+}
+
+.listening .pulseRing3 {
+  animation: ringPulse 1.8s 1.2s ease-out infinite;
+}
+
+.listening .bar {
+  background: linear-gradient(to top, var(--accent-amber), var(--accent-amber-light));
+}
+
+/* 回复态 */
 .speaking .orb {
-  background: radial-gradient(circle at 30% 30%, #fff, #f0b040);
-  box-shadow: 0 0 50px rgba(240, 176, 64, 0.8), inset 0 0 20px rgba(0,0,0,0.2);
-  animation: vibrate 0.5s linear infinite;
+  background: radial-gradient(circle at 35% 35%, rgba(255, 255, 255, 0.95), #f0b040 60%, #e09030 100%);
+  box-shadow:
+    0 0 50px rgba(240, 176, 64, 0.6),
+    0 0 100px rgba(240, 176, 64, 0.2),
+    inset 0 0 20px rgba(0, 0, 0, 0.1);
+  animation: speakingPulse 0.6s ease-in-out infinite;
 }
 
-@keyframes breathe {
-  0% { transform: scale(0.95); box-shadow: 0 0 20px var(--accent-amber-glow); }
-  100% { transform: scale(1.1); box-shadow: 0 0 40px var(--accent-amber-glow); }
+.speaking .pulseRing1 {
+  animation: ringPulse 1.2s ease-out infinite;
 }
 
-@keyframes vibrate {
-  0% { transform: scale(1) translate(0, 0); }
-  25% { transform: scale(1.02) translate(1px, -1px); }
-  50% { transform: scale(1) translate(-1px, 1px); }
-  75% { transform: scale(1.05) translate(-1px, -1px); }
-  100% { transform: scale(1) translate(0, 0); }
+.speaking .pulseRing2 {
+  animation: ringPulse 1.2s 0.4s ease-out infinite;
+}
+
+.speaking .bar {
+  animation: speakingBar 0.8s ease-in-out infinite alternate;
+  animation-delay: var(--bar-delay);
+}
+
+@keyframes speakingPulse {
+  0%, 100% { transform: scale(1); }
+  25% { transform: scale(1.03) translate(1px, -1px); }
+  50% { transform: scale(1.05); }
+  75% { transform: scale(1.02) translate(-1px, 1px); }
+}
+
+@keyframes speakingBar {
+  0% { height: 10px; opacity: 0.3; }
+  100% { height: 28px; opacity: 0.7; }
+}
+
+/* 脉冲环动画 */
+@keyframes ringPulse {
+  0% {
+    transform: scale(0.85);
+    opacity: 0.6;
+    border-color: rgba(220, 165, 76, 0.3);
+  }
+  100% {
+    transform: scale(1.6);
+    opacity: 0;
+    border-color: rgba(220, 165, 76, 0);
+  }
 }

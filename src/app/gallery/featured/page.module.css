@@ -1,9 +1,14 @@
+/* ================================================================
+   精选管理页 v2.0
+   ================================================================ */
+
 .page {
   min-height: 100vh;
-  padding: 2rem;
+  padding: 5.5rem 2rem 2rem;
   background:
-    radial-gradient(circle at top left, rgba(220, 165, 76, 0.16), transparent 34%),
-    linear-gradient(180deg, #09090c 0%, #111116 100%);
+    radial-gradient(ellipse at 20% -5%, rgba(220, 165, 76, 0.1), transparent 40%),
+    radial-gradient(ellipse at 90% 60%, rgba(139, 108, 193, 0.04), transparent 30%),
+    linear-gradient(180deg, #080810 0%, #0e0e18 100%);
 }
 
 .shell {
@@ -17,6 +22,7 @@
   align-items: center;
   gap: 1rem;
   margin-bottom: 2rem;
+  animation: fadeInUp 0.5s var(--ease-out-expo);
 }
 
 .backButton,
@@ -37,27 +43,38 @@
 }
 
 .primaryAction {
-  padding: 0.9rem 1.25rem;
+  padding: 0.85rem 1.2rem;
   border-radius: var(--radius-full);
-  background: var(--accent-amber);
+  background: var(--gradient-amber);
   color: var(--bg-primary);
   font-weight: 600;
+  font-size: 0.92rem;
+  box-shadow: 0 6px 20px rgba(220, 165, 76, 0.2);
 }
 
+.primaryAction:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 10px 28px rgba(220, 165, 76, 0.3);
+}
+
+/* —— Hero —— */
 .hero {
   margin-bottom: 1.75rem;
+  animation: fadeInUp 0.6s 0.1s both var(--ease-out-expo);
 }
 
 .kicker {
-  color: rgba(220, 165, 76, 0.86);
+  color: rgba(220, 165, 76, 0.8);
   text-transform: uppercase;
   letter-spacing: 0.18em;
-  font-size: 0.8rem;
+  font-size: 0.76rem;
+  font-weight: 600;
   margin-bottom: 0.8rem;
 }
 
 .title {
-  font-size: clamp(2.1rem, 5vw, 3.9rem);
+  font-family: var(--font-display);
+  font-size: clamp(2.1rem, 5vw, 3.8rem);
   line-height: 1.08;
   margin-bottom: 0.9rem;
 }
@@ -70,24 +87,35 @@
 .successText {
   color: var(--text-secondary);
   line-height: 1.8;
+  font-size: 0.95rem;
 }
 
 .errorText {
   margin-bottom: 1rem;
-  color: #f2a4a4;
+  color: var(--accent-danger);
+  padding: 0.75rem 1rem;
+  border-radius: var(--radius-md);
+  background: rgba(224, 120, 120, 0.06);
+  border: 1px solid rgba(224, 120, 120, 0.12);
 }
 
 .successText {
   margin-bottom: 1rem;
-  color: #99d2a2;
+  color: var(--accent-success);
+  padding: 0.75rem 1rem;
+  border-radius: var(--radius-md);
+  background: rgba(109, 191, 123, 0.06);
+  border: 1px solid rgba(109, 191, 123, 0.12);
 }
 
+/* —— 上传区域 —— */
 .uploadSection {
-  margin-bottom: 1.4rem;
-  padding: 1.1rem;
-  border-radius: 24px;
-  background: rgba(255, 255, 255, 0.04);
-  border: 1px solid rgba(255, 255, 255, 0.08);
+  margin-bottom: 1.5rem;
+  padding: 1.2rem;
+  border-radius: var(--radius-xl);
+  background: var(--gradient-card);
+  border: 1px solid rgba(255, 255, 255, 0.06);
+  animation: fadeInUp 0.7s 0.2s both var(--ease-out-expo);
 }
 
 .uploadHead {
@@ -97,17 +125,22 @@
 .uploadLayout {
   display: grid;
   grid-template-columns: 320px minmax(0, 1fr);
-  gap: 1rem;
+  gap: 1.2rem;
 }
 
 .previewCard {
   min-height: 320px;
-  border-radius: 20px;
+  border-radius: var(--radius-lg);
   overflow: hidden;
   background:
-    radial-gradient(circle at top, rgba(220, 165, 76, 0.18), transparent 38%),
-    rgba(255, 255, 255, 0.04);
-  border: 1px solid rgba(220, 165, 76, 0.16);
+    radial-gradient(circle at 50% 30%, rgba(220, 165, 76, 0.12), transparent 60%),
+    rgba(255, 255, 255, 0.02);
+  border: 2px dashed rgba(220, 165, 76, 0.15);
+  transition: border-color var(--transition-normal);
+}
+
+.previewCard:hover {
+  border-color: rgba(220, 165, 76, 0.3);
 }
 
 .previewImage {
@@ -122,7 +155,7 @@
   display: grid;
   place-items: center;
   text-align: center;
-  padding: 1.4rem;
+  padding: 1.5rem;
   color: var(--text-secondary);
 }
 
@@ -133,13 +166,13 @@
 }
 
 .previewPlaceholder span {
-  font-size: 0.86rem;
+  font-size: 0.82rem;
   line-height: 1.7;
 }
 
 .uploadForm {
   display: grid;
-  gap: 0.9rem;
+  gap: 0.85rem;
 }
 
 .fieldGrid {
@@ -150,45 +183,50 @@
 
 .fieldGroup {
   display: grid;
-  gap: 0.45rem;
+  gap: 0.4rem;
 }
 
 .fieldLabel {
   color: var(--text-primary);
-  font-size: 0.92rem;
+  font-size: 0.88rem;
+  font-weight: 500;
 }
 
 .fileInput,
 .textInput,
 .textArea {
   width: 100%;
-  padding: 0.9rem 1rem;
-  border-radius: 16px;
-  border: 1px solid rgba(255, 255, 255, 0.08);
-  background: rgba(255, 255, 255, 0.05);
+  padding: 0.85rem 1rem;
+  border-radius: var(--radius-md);
+  border: 1px solid rgba(255, 255, 255, 0.06);
+  background: rgba(255, 255, 255, 0.03);
   color: var(--text-primary);
   font: inherit;
+  transition: all var(--transition-normal);
 }
 
 .fileInput::file-selector-button {
   margin-right: 0.8rem;
-  padding: 0.55rem 0.85rem;
+  padding: 0.5rem 0.8rem;
   border-radius: var(--radius-full);
   border: none;
-  background: rgba(220, 165, 76, 0.16);
+  background: rgba(220, 165, 76, 0.12);
   color: var(--accent-amber);
   cursor: pointer;
+  font: inherit;
+  font-size: 0.85rem;
 }
 
 .textInput:focus,
 .textArea:focus {
   outline: none;
-  border-color: rgba(220, 165, 76, 0.32);
+  border-color: rgba(220, 165, 76, 0.3);
+  box-shadow: 0 0 0 3px rgba(220, 165, 76, 0.06);
 }
 
 .textArea {
   resize: vertical;
-  min-height: 120px;
+  min-height: 110px;
 }
 
 .checkboxRow {
@@ -196,6 +234,7 @@
   align-items: center;
   gap: 0.65rem;
   color: var(--text-secondary);
+  font-size: 0.92rem;
 }
 
 .uploadActionRow {
@@ -203,10 +242,12 @@
   justify-content: flex-start;
 }
 
+/* —— 双栏布局 —— */
 .layout {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 1.2rem;
+  animation: fadeInUp 0.8s 0.3s both var(--ease-out-expo);
 }
 
 .column {
@@ -218,19 +259,26 @@
 }
 
 .sectionTitle {
+  font-family: var(--font-display);
   font-size: 1.15rem;
   margin-bottom: 0.35rem;
+  font-weight: 600;
 }
 
 .searchBox {
   display: flex;
   align-items: center;
   gap: 0.65rem;
-  padding: 0.9rem 1rem;
+  padding: 0.85rem 1rem;
   border-radius: var(--radius-full);
-  background: rgba(255, 255, 255, 0.05);
-  border: 1px solid rgba(255, 255, 255, 0.08);
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.06);
   margin-bottom: 1rem;
+  transition: border-color var(--transition-normal);
+}
+
+.searchBox:focus-within {
+  border-color: rgba(220, 165, 76, 0.25);
 }
 
 .searchIcon {
@@ -251,15 +299,27 @@
 
 .cardList {
   display: grid;
-  gap: 0.95rem;
+  gap: 0.85rem;
 }
 
 .memoryCard,
 .emptyCard {
   padding: 1.1rem;
-  border-radius: 18px;
-  background: rgba(255, 255, 255, 0.04);
-  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: var(--radius-lg);
+  background: var(--gradient-card);
+  border: 1px solid rgba(255, 255, 255, 0.06);
+  transition: all var(--transition-normal);
+}
+
+.memoryCard:hover {
+  border-color: rgba(255, 255, 255, 0.1);
+  transform: translateY(-1px);
+}
+
+.emptyCard {
+  border-style: dashed;
+  text-align: center;
+  padding: 1.5rem;
 }
 
 .emptyTitle {
@@ -276,69 +336,75 @@
 }
 
 .memoryOrder {
-  color: rgba(220, 165, 76, 0.82);
-  font-size: 0.82rem;
+  color: var(--accent-amber);
+  font-size: 0.78rem;
+  font-weight: 600;
   margin-bottom: 0.3rem;
 }
 
 .memoryTitle {
-  font-size: 1.05rem;
+  font-size: 1.02rem;
+  font-weight: 600;
 }
 
 .memoryDate {
   color: var(--text-muted);
-  font-size: 0.82rem;
+  font-size: 0.78rem;
   white-space: nowrap;
 }
 
 .memoryStory {
   color: var(--text-secondary);
   line-height: 1.7;
-  margin-bottom: 0.85rem;
+  margin-bottom: 0.8rem;
+  font-size: 0.92rem;
 }
 
 .tagRow {
   display: flex;
   flex-wrap: wrap;
-  gap: 0.55rem;
-  margin-bottom: 1rem;
+  gap: 0.5rem;
+  margin-bottom: 0.9rem;
 }
 
 .tag {
-  padding: 0.35rem 0.7rem;
+  padding: 0.3rem 0.65rem;
   border-radius: var(--radius-full);
-  background: rgba(220, 165, 76, 0.12);
-  border: 1px solid rgba(220, 165, 76, 0.22);
+  background: rgba(220, 165, 76, 0.08);
+  border: 1px solid rgba(220, 165, 76, 0.18);
   color: var(--accent-amber);
-  font-size: 0.8rem;
+  font-size: 0.76rem;
 }
 
 .actionRow {
   display: flex;
-  gap: 0.7rem;
+  gap: 0.6rem;
   flex-wrap: wrap;
 }
 
 .actionButton {
   display: inline-flex;
   align-items: center;
-  gap: 0.45rem;
-  padding: 0.8rem 1rem;
+  gap: 0.4rem;
+  padding: 0.72rem 0.95rem;
   border-radius: var(--radius-full);
-  background: rgba(255, 255, 255, 0.05);
-  border: 1px solid rgba(255, 255, 255, 0.08);
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.06);
   color: var(--text-primary);
   font: inherit;
+  font-size: 0.85rem;
   transition: all var(--transition-normal);
 }
 
-.actionButton:hover {
-  background: rgba(255, 255, 255, 0.1);
+.actionButton:hover:not(:disabled) {
+  background: rgba(255, 255, 255, 0.08);
+  transform: translateY(-1px);
 }
 
 .actionButton:disabled {
-  opacity: 0.5;
+  opacity: 0.45;
   cursor: not-allowed;
+  transform: none;
 }
 
 .mutedAction {
@@ -346,11 +412,19 @@
 }
 
 .primaryButton {
-  background: rgba(220, 165, 76, 0.16);
-  border-color: rgba(220, 165, 76, 0.28);
+  background: rgba(220, 165, 76, 0.12);
+  border-color: rgba(220, 165, 76, 0.22);
   color: var(--accent-amber);
 }
 
+.primaryButton:hover:not(:disabled) {
+  background: rgba(220, 165, 76, 0.2);
+  box-shadow: 0 4px 16px rgba(220, 165, 76, 0.12);
+}
+
+/* ================================================================
+   响应式
+   ================================================================ */
 @media (max-width: 980px) {
   .uploadLayout,
   .layout {
@@ -360,7 +434,7 @@
 
 @media (max-width: 720px) {
   .page {
-    padding: 1.25rem;
+    padding: 5rem 1.25rem 1.5rem;
   }
 
   .header,

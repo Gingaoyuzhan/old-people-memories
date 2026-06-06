@@ -18,6 +18,7 @@ import {
   moveGalleryMemory,
   updateGalleryMemory,
 } from "@/lib/api";
+import Navbar from "@/components/Navbar";
 import styles from "./page.module.css";
 
 function buildExcerpt(text) {
@@ -225,6 +226,8 @@ export default function FeaturedGalleryManagerPage() {
   };
 
   return (
+    <>
+    <Navbar />
     <main className={styles.page}>
       <div className={styles.shell}>
         <header className={styles.header}>
@@ -528,5 +531,6 @@ export default function FeaturedGalleryManagerPage() {
         </section>
       </div>
     </main>
+    </>
   );
 }

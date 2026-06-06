@@ -1,0 +1,148 @@
+/* 骨架屏动画基础 */
+.bone {
+  background: linear-gradient(
+    90deg,
+    rgba(255, 255, 255, 0.04) 0%,
+    rgba(255, 255, 255, 0.08) 40%,
+    rgba(255, 255, 255, 0.04) 100%
+  );
+  background-size: 200% 100%;
+  animation: shimmer 1.8s ease-in-out infinite;
+  border-radius: var(--radius-sm);
+}
+
+@keyframes shimmer {
+  0% { background-position: 200% 0; }
+  100% { background-position: -200% 0; }
+}
+
+/* —— Hero 变体 —— */
+.heroSkeleton {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1.2rem;
+  padding: 4rem 2rem;
+}
+
+.badge {
+  width: 180px;
+  height: 32px;
+  border-radius: var(--radius-full);
+}
+
+.titleLg {
+  width: 320px;
+  height: 48px;
+  border-radius: var(--radius-md);
+}
+
+.titleMd {
+  width: 240px;
+  height: 40px;
+  border-radius: var(--radius-md);
+}
+
+.subtitle {
+  width: 400px;
+  max-width: 90%;
+  height: 20px;
+}
+
+.button {
+  width: 200px;
+  height: 52px;
+  border-radius: var(--radius-full);
+  margin-top: 1rem;
+}
+
+/* —— Text 变体 —— */
+.textSkeleton {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  padding: 1rem 0;
+}
+
+.textLine {
+  height: 16px;
+}
+
+/* —— List 变体 —— */
+.listSkeleton {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.listItem {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  padding: 1rem;
+  border-radius: var(--radius-md);
+  background: rgba(255, 255, 255, 0.02);
+  border: 1px solid rgba(255, 255, 255, 0.04);
+}
+
+.listAvatar {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+
+.listText {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.listTitle {
+  width: 60%;
+  height: 16px;
+}
+
+.listSub {
+  width: 40%;
+  height: 12px;
+}
+
+/* —— Card 变体 —— */
+.cardGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 1.5rem;
+  width: 100%;
+}
+
+.cardSkeleton {
+  padding: 2rem 1.5rem;
+  border-radius: var(--radius-lg);
+  background: rgba(255, 255, 255, 0.02);
+  border: 1px solid rgba(255, 255, 255, 0.04);
+  display: flex;
+  flex-direction: column;
+  gap: 0.9rem;
+}
+
+.cardIcon {
+  width: 48px;
+  height: 48px;
+  border-radius: var(--radius-md);
+}
+
+.cardTitle {
+  width: 65%;
+  height: 20px;
+}
+
+.cardBody {
+  width: 90%;
+  height: 14px;
+}
+
+.cardBody.short {
+  width: 55%;
+}

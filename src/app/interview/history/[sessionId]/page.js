@@ -2,6 +2,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ArrowLeft, Clock3, Mic, Sparkles, Volume2 } from "lucide-react";
 import { getInterviewSession } from "@/lib/server/interview-service";
+import Navbar from "@/components/Navbar";
 import MemoryCardsPanel from "./MemoryCardsPanel";
 import styles from "./page.module.css";
 
@@ -41,6 +42,8 @@ export default async function InterviewSessionDetailPage({ params }) {
   const userTurnCount = session.turns.filter((turn) => turn.role === "user").length;
 
   return (
+    <>
+    <Navbar />
     <main className={styles.page}>
       <div className={styles.shell}>
         <header className={styles.header}>
@@ -132,5 +135,6 @@ export default async function InterviewSessionDetailPage({ params }) {
         </section>
       </div>
     </main>
+    </>
   );
 }

@@ -12,6 +12,7 @@ import {
   Volume2,
   VolumeX,
 } from "lucide-react";
+import Navbar from "@/components/Navbar";
 import Gallery3D from "@/components/Gallery3D";
 import { fetchGalleryMemories } from "@/lib/api";
 import styles from "./page.module.css";
@@ -353,7 +354,18 @@ export default function GalleryPage() {
           : "[暂无精选，导览会按全馆顺序播放]";
 
   return (
+    <>
+    <Navbar />
     <div className={styles.container}>
+      {/* 导览进度条 */}
+      {isTourPlaying && tourPhotos.length > 0 && (
+        <div className={styles.progressBar}>
+          <div
+            className={styles.progressFill}
+            style={{ width: `${((currentTourIndex + 1) / tourPhotos.length) * 100}%` }}
+          />
+        </div>
+      )}
       {/* 2D Overlay Interface */}
       <div className={styles.overlay}>
         <div className={styles.topStack}>
@@ -524,5 +536,6 @@ export default function GalleryPage() {
         }}
       />
     </div>
+    </>
   );
 }

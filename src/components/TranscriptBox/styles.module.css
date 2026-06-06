@@ -1,52 +1,117 @@
+/* ================================================================
+   对话转录盒 v2.0
+   ================================================================ */
+
 .box {
   width: 100%;
   max-width: 800px;
-  height: 300px;
+  height: 320px;
   margin: 0 auto;
-  border-radius: var(--radius-md);
-  padding: 2rem;
+  border-radius: var(--radius-lg);
+  padding: 1.5rem;
   overflow-y: auto;
   display: flex;
   flex-direction: column;
-  gap: 1.5rem;
-  /* fade out effect at the top */
-  mask-image: linear-gradient(to bottom, transparent 0%, black 20%, black 100%);
-  -webkit-mask-image: linear-gradient(to bottom, transparent 0%, black 20%, black 100%);
+  gap: 1rem;
+  /* 顶部淡出遮罩 */
+  mask-image: linear-gradient(to bottom, transparent 0%, black 12%, black 100%);
+  -webkit-mask-image: linear-gradient(to bottom, transparent 0%, black 12%, black 100%);
 }
 
+/* —— 消息气泡通用 —— */
 .message {
-  font-size: clamp(1.2rem, 3vw, 1.8rem);
-  line-height: 1.5;
-  font-weight: 500;
-  animation: slideFadeIn 0.5s ease-out;
-  padding: 1rem 1.5rem;
-  border-radius: var(--radius-md);
+  animation: messageFadeIn 0.45s var(--ease-out-expo) both;
+  padding: 1rem 1.4rem;
+  border-radius: var(--radius-lg);
   max-width: 85%;
+  position: relative;
 }
 
+@keyframes messageFadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(16px) scale(0.97);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+/* AI 消息 */
 .ai {
   align-self: flex-start;
-  color: var(--accent-amber);
-  background: var(--bg-glass);
-  border: 1px solid rgba(220, 165, 76, 0.2);
+  background:
+    linear-gradient(135deg, rgba(220, 165, 76, 0.08), rgba(220, 165, 76, 0.02)),
+    var(--bg-glass);
+  border: 1px solid rgba(220, 165, 76, 0.15);
+  border-left: 3px solid var(--accent-amber);
 }
 
+/* 用户消息 */
 .user {
   align-self: flex-end;
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.06);
+}
+
+/* —— 角色标识 —— */
+.roleTag {
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
+  margin-bottom: 0.5rem;
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+}
+
+.ai .roleTag {
+  color: var(--accent-amber);
+}
+
+.user .roleTag {
+  color: var(--text-muted);
+}
+
+.roleIcon {
+  font-size: 0.85rem;
+  animation: breathe 3s ease-in-out infinite;
+}
+
+/* —— 消息文本 —— */
+.messageText {
+  font-size: clamp(1rem, 2.5vw, 1.25rem);
+  line-height: 1.65;
+  font-weight: 400;
   color: var(--text-primary);
-  background: rgba(255, 255, 255, 0.05);
 }
 
-@keyframes slideFadeIn {
-  from { opacity: 0; transform: translateY(20px); }
-  to { opacity: 1; transform: translateY(0); }
+.ai .messageText {
+  color: rgba(255, 255, 255, 0.92);
 }
 
-/* Customize scrollbar specifically for TranscriptBox */
+/* —— 空状态 —— */
+.emptyState {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--text-muted);
+  font-size: 0.95rem;
+  font-style: italic;
+}
+
+/* —— 滚动条 —— */
 .box::-webkit-scrollbar {
   width: 4px;
 }
+
 .box::-webkit-scrollbar-thumb {
-  background: rgba(255, 255, 255, 0.1);
+  background: rgba(220, 165, 76, 0.15);
   border-radius: 4px;
+}
+
+.box::-webkit-scrollbar-thumb:hover {
+  background: rgba(220, 165, 76, 0.3);
 }

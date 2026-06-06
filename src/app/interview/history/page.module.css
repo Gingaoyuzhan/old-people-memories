@@ -1,9 +1,14 @@
+/* ================================================================
+   历史访谈页 v2.0
+   ================================================================ */
+
 .page {
   min-height: 100vh;
-  padding: 2rem;
+  padding: 5.5rem 2rem 2rem;
   background:
-    radial-gradient(circle at top, rgba(220, 165, 76, 0.16), transparent 38%),
-    linear-gradient(180deg, #0b0b0e 0%, #111116 100%);
+    radial-gradient(ellipse at 50% -5%, rgba(220, 165, 76, 0.1), transparent 45%),
+    radial-gradient(ellipse at 80% 80%, rgba(139, 108, 193, 0.05), transparent 35%),
+    linear-gradient(180deg, #080810 0%, #0e0e18 100%);
 }
 
 .shell {
@@ -17,6 +22,7 @@
   align-items: center;
   gap: 1rem;
   margin-bottom: 2.25rem;
+  animation: fadeInUp 0.5s var(--ease-out-expo);
 }
 
 .backButton,
@@ -41,35 +47,41 @@
 .primaryAction,
 .detailButton,
 .resumeButton {
-  padding: 0.9rem 1.3rem;
+  padding: 0.85rem 1.3rem;
   border-radius: var(--radius-full);
   font-weight: 600;
+  font-size: 0.92rem;
 }
 
 .primaryAction {
-  background: var(--accent-amber);
+  background: var(--gradient-amber);
   color: var(--bg-primary);
-  box-shadow: 0 8px 20px rgba(220, 165, 76, 0.28);
+  box-shadow: 0 8px 24px rgba(220, 165, 76, 0.25);
 }
 
 .primaryAction:hover {
-  transform: translateY(-1px);
+  transform: translateY(-2px);
+  box-shadow: 0 12px 32px rgba(220, 165, 76, 0.35);
 }
 
+/* —— Hero —— */
 .hero {
   margin-bottom: 2rem;
+  animation: fadeInUp 0.6s 0.1s both var(--ease-out-expo);
 }
 
 .kicker {
-  color: rgba(220, 165, 76, 0.86);
+  color: rgba(220, 165, 76, 0.8);
   text-transform: uppercase;
   letter-spacing: 0.18em;
-  font-size: 0.8rem;
+  font-size: 0.76rem;
+  font-weight: 600;
   margin-bottom: 0.8rem;
 }
 
 .title {
-  font-size: clamp(2.4rem, 6vw, 4.4rem);
+  font-family: var(--font-display);
+  font-size: clamp(2.4rem, 6vw, 4.2rem);
   line-height: 1.05;
   margin-bottom: 0.9rem;
 }
@@ -77,29 +89,55 @@
 .subtitle {
   max-width: 760px;
   color: var(--text-secondary);
-  font-size: 1.02rem;
+  font-size: 1rem;
   line-height: 1.8;
 }
 
+/* —— 统计卡片 —— */
 .summaryGrid {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 1rem;
   margin-bottom: 2rem;
+  animation: fadeInUp 0.7s 0.2s both var(--ease-out-expo);
 }
 
 .summaryCard {
-  padding: 1.2rem;
-  border-radius: var(--radius-md);
-  background: rgba(255, 255, 255, 0.04);
-  border: 1px solid rgba(255, 255, 255, 0.07);
+  padding: 1.3rem;
+  border-radius: var(--radius-lg);
+  background: var(--gradient-card);
+  border: 1px solid rgba(255, 255, 255, 0.06);
   backdrop-filter: blur(12px);
   -webkit-backdrop-filter: blur(12px);
+  transition: all var(--transition-normal);
+  position: relative;
+  overflow: hidden;
+}
+
+.summaryCard::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 2px;
+  background: var(--gradient-amber);
+  opacity: 0;
+  transition: opacity var(--transition-normal);
+}
+
+.summaryCard:hover::before {
+  opacity: 1;
+}
+
+.summaryCard:hover {
+  border-color: rgba(220, 165, 76, 0.15);
+  transform: translateY(-2px);
 }
 
 .summaryIcon {
-  width: 20px;
-  height: 20px;
+  width: 22px;
+  height: 22px;
   color: var(--accent-amber);
   margin-bottom: 0.9rem;
 }
@@ -107,15 +145,23 @@
 .summaryLabel {
   color: var(--text-secondary);
   margin-bottom: 0.4rem;
+  font-size: 0.9rem;
 }
 
 .summaryValue {
-  font-size: 2rem;
+  font-family: var(--font-display);
+  font-size: 2.2rem;
   font-weight: 700;
+  background: var(--gradient-amber);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
 }
 
+/* —— 工具栏 —— */
 .listSection {
   margin-bottom: 2rem;
+  animation: fadeInUp 0.8s 0.3s both var(--ease-out-expo);
 }
 
 .toolbar {
@@ -131,10 +177,15 @@
   display: flex;
   align-items: center;
   gap: 0.65rem;
-  padding: 0.9rem 1rem;
+  padding: 0.85rem 1rem;
   border-radius: var(--radius-full);
-  background: rgba(255, 255, 255, 0.05);
-  border: 1px solid rgba(255, 255, 255, 0.08);
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.06);
+  transition: border-color var(--transition-normal);
+}
+
+.searchBox:focus-within {
+  border-color: rgba(220, 165, 76, 0.25);
 }
 
 .searchIcon {
@@ -156,25 +207,31 @@
 .filterGroup {
   display: flex;
   align-items: center;
-  gap: 0.65rem;
+  gap: 0.55rem;
   flex-wrap: wrap;
 }
 
 .filterChip {
-  padding: 0.72rem 1rem;
+  padding: 0.65rem 1rem;
   border-radius: var(--radius-full);
-  background: rgba(255, 255, 255, 0.04);
-  border: 1px solid rgba(255, 255, 255, 0.08);
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid rgba(255, 255, 255, 0.06);
   color: var(--text-secondary);
+  font-size: 0.88rem;
   transition: all var(--transition-normal);
+}
+
+.filterChip:hover {
+  background: rgba(255, 255, 255, 0.06);
 }
 
 .filterChipActive {
   color: var(--accent-amber);
-  border-color: rgba(220, 165, 76, 0.3);
-  background: rgba(220, 165, 76, 0.12);
+  border-color: rgba(220, 165, 76, 0.25);
+  background: rgba(220, 165, 76, 0.1);
 }
 
+/* —— 状态文字 —— */
 .stateText,
 .emptyBody {
   color: var(--text-secondary);
@@ -182,14 +239,15 @@
 }
 
 .errorText {
-  color: #f2a4a4;
+  color: var(--accent-danger);
 }
 
 .emptyCard {
-  padding: 1.4rem;
-  border-radius: var(--radius-md);
-  background: rgba(255, 255, 255, 0.04);
-  border: 1px dashed rgba(255, 255, 255, 0.12);
+  padding: 1.8rem;
+  border-radius: var(--radius-lg);
+  background: rgba(255, 255, 255, 0.02);
+  border: 1px dashed rgba(255, 255, 255, 0.08);
+  text-align: center;
 }
 
 .emptyTitle {
@@ -197,17 +255,29 @@
   margin-bottom: 0.6rem;
 }
 
+/* —— 会话卡片 —— */
 .sessionList {
   display: grid;
   gap: 1rem;
 }
 
 .sessionCard {
-  padding: 1.25rem;
-  border-radius: 18px;
-  background: linear-gradient(180deg, rgba(255, 255, 255, 0.05), rgba(255, 255, 255, 0.03));
-  border: 1px solid rgba(255, 255, 255, 0.08);
-  box-shadow: 0 18px 40px rgba(0, 0, 0, 0.18);
+  padding: 1.3rem 1.3rem 1.3rem 1.5rem;
+  border-radius: var(--radius-xl);
+  background: var(--gradient-card);
+  border: 1px solid rgba(255, 255, 255, 0.06);
+  box-shadow: var(--shadow-card);
+  transition: all var(--transition-normal);
+  position: relative;
+  overflow: hidden;
+  /* 左侧状态色条 */
+  border-left: 3px solid rgba(220, 165, 76, 0.3);
+}
+
+.sessionCard:hover {
+  border-color: rgba(255, 255, 255, 0.1);
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-elevated);
 }
 
 .sessionTop {
@@ -219,41 +289,44 @@
 }
 
 .sessionIndex {
-  color: rgba(220, 165, 76, 0.88);
-  font-size: 0.82rem;
-  margin-bottom: 0.4rem;
+  color: var(--accent-amber);
+  font-size: 0.78rem;
+  font-weight: 600;
+  margin-bottom: 0.35rem;
+  letter-spacing: 0.04em;
 }
 
 .sessionTitle {
-  font-size: 1.15rem;
+  font-size: 1.1rem;
   line-height: 1.5;
 }
 
 .sessionDate {
   color: var(--text-muted);
-  font-size: 0.82rem;
+  font-size: 0.78rem;
   white-space: nowrap;
 }
 
+/* —— 徽章 —— */
 .badgeRow {
   display: flex;
   flex-wrap: wrap;
-  gap: 0.65rem;
+  gap: 0.55rem;
   margin-bottom: 0.9rem;
 }
 
 .badge {
-  padding: 0.4rem 0.75rem;
+  padding: 0.35rem 0.7rem;
   border-radius: var(--radius-full);
-  background: rgba(220, 165, 76, 0.12);
-  border: 1px solid rgba(220, 165, 76, 0.22);
+  background: rgba(220, 165, 76, 0.08);
+  border: 1px solid rgba(220, 165, 76, 0.18);
   color: var(--accent-amber);
-  font-size: 0.82rem;
+  font-size: 0.78rem;
 }
 
 .archivedBadge {
-  background: rgba(255, 255, 255, 0.07);
-  border-color: rgba(255, 255, 255, 0.12);
+  background: rgba(255, 255, 255, 0.04);
+  border-color: rgba(255, 255, 255, 0.08);
   color: var(--text-secondary);
 }
 
@@ -261,69 +334,79 @@
   color: var(--text-secondary);
   line-height: 1.8;
   margin-bottom: 1rem;
+  font-size: 0.95rem;
 }
 
+/* —— 卡片操作按钮 —— */
 .cardActions {
   display: flex;
   justify-content: flex-end;
-  gap: 0.75rem;
+  gap: 0.65rem;
   flex-wrap: wrap;
 }
 
 .detailButton {
-  background: rgba(255, 255, 255, 0.05);
+  background: rgba(255, 255, 255, 0.04);
   color: var(--text-secondary);
-  border: 1px solid rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.06);
 }
 
 .detailButton:hover {
-  background: rgba(255, 255, 255, 0.1);
+  background: rgba(255, 255, 255, 0.08);
   color: var(--text-primary);
+  transform: translateY(-1px);
 }
 
 .ghostAction {
   display: inline-flex;
   align-items: center;
-  gap: 0.45rem;
-  padding: 0.9rem 1rem;
+  gap: 0.4rem;
+  padding: 0.85rem 1rem;
   border-radius: var(--radius-full);
-  background: rgba(255, 255, 255, 0.05);
+  background: rgba(255, 255, 255, 0.04);
   color: var(--text-secondary);
-  border: 1px solid rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.06);
   font: inherit;
+  font-size: 0.88rem;
   transition: all var(--transition-normal);
 }
 
 .ghostAction:hover {
-  background: rgba(255, 255, 255, 0.1);
+  background: rgba(255, 255, 255, 0.08);
   color: var(--text-primary);
+  transform: translateY(-1px);
 }
 
 .ghostAction:disabled {
-  opacity: 0.5;
+  opacity: 0.45;
   cursor: not-allowed;
+  transform: none;
 }
 
 .dangerAction {
-  color: #efb0b0;
-  border-color: rgba(239, 176, 176, 0.2);
+  color: var(--accent-danger);
+  border-color: rgba(224, 120, 120, 0.15);
 }
 
 .dangerAction:hover {
-  background: rgba(239, 176, 176, 0.08);
-  color: #ffd1d1;
+  background: rgba(224, 120, 120, 0.06);
+  color: #ffb4b4;
 }
 
 .resumeButton {
-  background: rgba(255, 255, 255, 0.07);
+  background: rgba(255, 255, 255, 0.05);
   color: var(--text-primary);
-  border: 1px solid rgba(255, 255, 255, 0.1);
+  border: 1px solid rgba(255, 255, 255, 0.08);
 }
 
 .resumeButton:hover {
-  background: rgba(255, 255, 255, 0.12);
+  background: rgba(255, 255, 255, 0.1);
+  transform: translateY(-1px);
 }
 
+/* ================================================================
+   响应式
+   ================================================================ */
 @media (max-width: 860px) {
   .summaryGrid {
     grid-template-columns: 1fr;
@@ -332,7 +415,7 @@
 
 @media (max-width: 720px) {
   .page {
-    padding: 1.25rem;
+    padding: 5rem 1.25rem 1.5rem;
   }
 
   .header,

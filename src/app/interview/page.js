@@ -4,6 +4,7 @@ import { Suspense, useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { useRouter, useSearchParams } from "next/navigation";
 import { Mic, ArrowLeft, Square } from "lucide-react";
+import Navbar from "@/components/Navbar";
 import VoiceVisualizer from "@/components/VoiceVisualizer";
 import TranscriptBox from "@/components/TranscriptBox";
 import {
@@ -61,15 +62,18 @@ function decodeAudioBase64(base64) {
 
 function InterviewScreenFallback() {
   return (
-    <div className={styles.container}>
-      <header className={styles.header}>
-        <Link href="/" className={styles.backButton}>
-          <ArrowLeft size={20} />
-          <span>返回主页</span>
-        </Link>
-      </header>
-      <p className={styles.statusText}>正在载入访谈会话...</p>
-    </div>
+    <>
+      <Navbar />
+      <div className={styles.container}>
+        <header className={styles.header}>
+          <Link href="/" className={styles.backButton}>
+            <ArrowLeft size={20} />
+            <span>返回主页</span>
+          </Link>
+        </header>
+        <p className={styles.statusText}>正在载入访谈会话...</p>
+      </div>
+    </>
   );
 }
 
@@ -575,6 +579,8 @@ function InterviewClient() {
             : "已接入录音上传和会话接口，回复播报会优先使用浏览器语音。下方也可直接输入文字。";
 
   return (
+    <>
+    <Navbar />
     <div className={styles.container}>
       <header className={styles.header}>
         <Link href="/" className={styles.backButton}>
@@ -685,6 +691,7 @@ function InterviewClient() {
         {statusText}
       </p>
     </div>
+    </>
   );
 }
 

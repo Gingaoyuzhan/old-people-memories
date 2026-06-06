@@ -1,9 +1,9 @@
 .page {
   min-height: 100vh;
-  padding: 2rem;
+  padding: 5.5rem 2rem 2rem;
   background:
-    radial-gradient(circle at top right, rgba(220, 165, 76, 0.12), transparent 34%),
-    linear-gradient(180deg, #09090c 0%, #111116 100%);
+    radial-gradient(circle at top right, rgba(220, 165, 76, 0.1), transparent 40%),
+    linear-gradient(180deg, #080810 0%, #0e0e18 100%);
 }
 
 .shell {
